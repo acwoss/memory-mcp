@@ -8,7 +8,7 @@ from fastmcp.exceptions import ToolError
 @pytest.fixture
 def server_module(tmp_path, monkeypatch):
     monkeypatch.setenv("MEMORY_DB_PATH", str(tmp_path / "chroma_db"))
-    import server
+    import memory_mcp.server as server
     importlib.reload(server)
     return server
 

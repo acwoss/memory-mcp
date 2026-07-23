@@ -1,6 +1,6 @@
 import pytest
 
-from memory_store import MemoryStore
+from memory_mcp.memory_store import MemoryStore
 
 
 @pytest.fixture

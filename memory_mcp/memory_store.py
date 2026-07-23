@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 import chromadb
 from chromadb.config import Settings
 
-from models import validate_event_type, parse_iso8601
+from .models import validate_event_type, parse_iso8601
 
 EVENTS_COLLECTION_NAME = "events"
 ENTITIES_COLLECTION_NAME = "entities"

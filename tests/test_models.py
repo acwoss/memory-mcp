@@ -1,7 +1,7 @@
 import pytest
 from datetime import timezone
 
-from models import (
+from memory_mcp.models import (
     EventType,
     validate_event_type,
     parse_iso8601,

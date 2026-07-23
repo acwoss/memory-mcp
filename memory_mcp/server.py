@@ -2,8 +2,8 @@ import os
 
 from fastmcp import FastMCP
 
-from memory_store import MemoryStore
-from models import list_event_types as _list_event_types
+from .memory_store import MemoryStore
+from .models import list_event_types as _list_event_types
 
 DEFAULT_DB_PATH = os.path.expanduser("~/.claude-memory/chroma_db")
 DB_PATH = os.environ.get("MEMORY_DB_PATH", DEFAULT_DB_PATH)
@@ -157,5 +157,9 @@ def get_backlinks(id: str) -> list[dict]:
     return store.get_backlinks(id=id)
 
 
-if __name__ == "__main__":
+def main():
     mcp.run()
+
+
+if __name__ == "__main__":
+    main()
