@@ -1,0 +1,6 @@
+{
+  "memory-mcp": {
+    "command": "uvx",
+    "args": ["--from", "${CLAUDE_PLUGIN_ROOT}", "memory-mcp"]
+  }
+}

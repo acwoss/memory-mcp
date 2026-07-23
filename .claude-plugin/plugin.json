@@ -1,0 +1,10 @@
+{
+  "name": "memory-mcp",
+  "version": "0.1.0",
+  "description": "Local, 100%-offline persistent memory MCP server for AI coding agents, backed by ChromaDB.",
+  "author": { "name": "Anderson Carlos Woss", "url": "https://github.com/acwoss" },
+  "homepage": "https://github.com/acwoss/memory-mcp",
+  "repository": "https://github.com/acwoss/memory-mcp",
+  "license": "MIT",
+  "keywords": ["memory", "mcp", "chromadb", "persistent-memory", "agent-memory"]
+}

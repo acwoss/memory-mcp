@@ -1,0 +1,14 @@
+{
+  "name": "memory-mcp",
+  "description": "Marketplace for the memory-mcp plugin",
+  "owner": { "name": "Anderson Carlos Woss", "url": "https://github.com/acwoss" },
+  "plugins": [
+    {
+      "name": "memory-mcp",
+      "description": "Local, 100%-offline persistent memory MCP server for AI coding agents, backed by ChromaDB.",
+      "version": "0.1.0",
+      "source": "./",
+      "author": { "name": "Anderson Carlos Woss", "url": "https://github.com/acwoss" }
+    }
+  ]
+}
