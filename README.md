@@ -36,8 +36,8 @@ The first time `write_event` or `search_event` runs, ChromaDB downloads the `all
 ## Development
 
 ```bash
-uv sync
-pytest -v
+uv sync --extra dev
+uv run pytest -v
 ```
 
 ## Tools
