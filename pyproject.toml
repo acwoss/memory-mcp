@@ -1,3 +1,7 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [project]
 name = "memory-mcp"
 version = "0.1.0"
@@ -8,6 +12,9 @@ dependencies = [
     "chromadb>=0.5.0",
 ]
 
+[project.scripts]
+memory-mcp = "memory_mcp.server:main"
+
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0.0",
@@ -16,6 +23,3 @@ dev = [
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
-
-[tool.uv]
-package = false
