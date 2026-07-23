@@ -7,7 +7,7 @@ description: Use when you need persistent memory across sessions or projects —
 
 `memory-mcp` is a local MCP server that gives you memory across sessions and projects, backed by a local ChromaDB instance (no network calls beyond a one-time embedding-model download). It organizes memory into two collections plus one cross-collection lookup:
 
-- **Events** — an immutable, chronological log of findings, decisions, evidence, and questions. See `memory-events`.
+- **Events** — an append-only, chronological log of findings, decisions, evidence, and questions. See `memory-events`.
 - **Entities** — named, append-only knowledge pages about something with its own identity (a service, a person, a pattern, a library) that accumulate notes over time. See `memory-entities`.
 - **Backlinks** — cross-references between events and entities, letting you find what points at a given record. See `memory-backlinks`.
 
