@@ -14,14 +14,14 @@ class EventType(str, Enum):
 
 
 EVENT_TYPE_DESCRIPTIONS = {
-    EventType.OBSERVATION: "Achado intermediario, ainda nao conclusivo",
-    EventType.EVIDENCE: "Conteudo bruto coletado de uma fonte externa, embutido por completo (nao apenas resumo)",
-    EventType.CONCLUSION: "Conclusao fechada de uma investigacao ou tarefa",
-    EventType.ACTION: "Acao executada durante o trabalho",
-    EventType.CORRECTION: "Correcao de um evento anterior (usa refs)",
-    EventType.QUESTION: "Pergunta relevante levantada durante o processo",
-    EventType.HYPOTHESIS: "Hipotese levantada, ainda nao confirmada",
-    EventType.RECOMMENDATION: "Recomendacao proposta, ainda nao executada (diferente de action, que ja foi executada)",
+    EventType.OBSERVATION: "Intermediate finding, not yet conclusive",
+    EventType.EVIDENCE: "Raw content collected from an external source, embedded in full (not just a summary)",
+    EventType.CONCLUSION: "Closed conclusion of an investigation or task",
+    EventType.ACTION: "Action performed during the work",
+    EventType.CORRECTION: "Correction of a previous event (uses refs)",
+    EventType.QUESTION: "Relevant question raised during the process",
+    EventType.HYPOTHESIS: "Hypothesis raised, not yet confirmed",
+    EventType.RECOMMENDATION: "Proposed recommendation, not yet carried out (different from action, which has already been executed)",
 }
 
 

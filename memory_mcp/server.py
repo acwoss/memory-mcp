@@ -22,7 +22,7 @@ def write_event(
     tags: list[str] | None = None,
     refs: list[str] | None = None,
 ) -> str:
-    """Grava um evento no log persistente. Use list_event_types para ver os tipos validos e quando usar cada um."""
+    """Writes an event to the persistent log. Use list_event_types to see the valid types and when to use each one."""
     return store.write_event(
         content=content,
         workspace=workspace,
@@ -44,10 +44,10 @@ def search_event(
     date_to: str | None = None,
     n_results: int = 10,
 ) -> list[dict]:
-    """Busca eventos por similaridade semantica com filtros opcionais de metadados.
+    """Searches events by semantic similarity with optional metadata filters.
 
-    Cada resultado inclui um campo "distance": quanto MENOR o valor, mais similar o evento
-    (e uma distancia, nao um score de similaridade).
+    Each result includes a "distance" field: the LOWER the value, the more similar the event
+    (it is a distance, not a similarity score).
     """
     return store.search_event(
         query=query,
@@ -68,7 +68,7 @@ def get_timeline(
     session_id: str | None = None,
     event_type: str | None = None,
 ) -> list[dict]:
-    """Lista eventos em ordem cronologica dentro de um periodo, sem ranking semantico."""
+    """Lists events in chronological order within a date range, without semantic ranking."""
     return store.get_timeline(
         date_from=date_from,
         date_to=date_to,
@@ -84,13 +84,13 @@ def list_events_by_session(
     workspace: str | None = None,
     event_type: str | None = None,
 ) -> list[dict]:
-    """Lista todos os eventos de um session_id especifico, em ordem cronologica, sem exigir range de datas."""
+    """Lists all events for a specific session_id, in chronological order, without requiring a date range."""
     return store.list_events_by_session(session_id=session_id, workspace=workspace, event_type=event_type)
 
 
 @mcp.tool()
 def list_event_types() -> list[dict]:
-    """Lista os tipos de evento validos e uma descricao de quando usar cada um."""
+    """Lists the valid event types and a description of when to use each one."""
     return _list_event_types()
 
 
@@ -104,7 +104,7 @@ def write_entity(
     tags: list[str] | None = None,
     refs: list[str] | None = None,
 ) -> str:
-    """Adiciona uma nova nota sobre uma entidade nomeada (append-only; nao sobrescreve notas anteriores)."""
+    """Adds a new note about a named entity (append-only; does not overwrite previous notes)."""
     return store.write_entity(
         name=name,
         content=content,
@@ -121,7 +121,7 @@ def get_entity(
     name: str,
     workspace: str | None = None,
 ) -> list[dict]:
-    """Retorna todas as notas de uma entidade, em ordem cronologica."""
+    """Returns all notes for an entity, in chronological order."""
     return store.get_entity(name=name, workspace=workspace)
 
 
@@ -133,7 +133,7 @@ def search_entity(
     workspace: str | None = None,
     n_results: int = 10,
 ) -> list[dict]:
-    """Busca notas de entidades por similaridade semantica com filtros opcionais de metadados."""
+    """Searches entity notes by semantic similarity with optional metadata filters."""
     return store.search_entity(
         query=query,
         name=name,
@@ -147,13 +147,13 @@ def search_entity(
 def list_entities(
     workspace: str | None = None,
 ) -> list[dict]:
-    """Lista os nomes distintos de entidades conhecidas (e seu entity_type, quando informado)."""
+    """Lists the distinct names of known entities (and their entity_type, when provided)."""
     return store.list_entities(workspace=workspace)
 
 
 @mcp.tool()
 def get_backlinks(id: str) -> list[dict]:
-    """Retorna eventos e entidades cujo refs contem o id informado, indicando de qual colecao vieram."""
+    """Returns events and entities whose refs contain the given id, indicating which collection they came from."""
     return store.get_backlinks(id=id)
 
 
