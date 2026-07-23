@@ -3,3 +3,5 @@ __pycache__/
 .pytest_cache/
 docs/superpowers
 .superpowers
+dist/
+*.egg-info/

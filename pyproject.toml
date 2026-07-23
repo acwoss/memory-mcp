@@ -7,10 +7,22 @@ name = "memory-mcp"
 version = "0.1.0"
 description = "Local MCP server for persistent Claude analysis memory"
 requires-python = ">=3.10"
+authors = [{ name = "Anderson Carlos Woss" }]
+license = "MIT"
+readme = "README.md"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Development Status :: 3 - Alpha",
+]
 dependencies = [
     "fastmcp>=2.0.0",
     "chromadb>=0.5.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/acwoss/memory-mcp"
+Repository = "https://github.com/acwoss/memory-mcp"
 
 [project.scripts]
 memory-mcp = "memory_mcp.server:main"
