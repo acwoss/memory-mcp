@@ -1,60 +1,74 @@
 # memory-mcp
 
-Servidor MCP local para memoria persistente de analises tecnicas do Claude, usando ChromaDB (100% local, sem chamadas de rede).
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/acwoss/memory-mcp/actions/workflows/test.yml/badge.svg)](https://github.com/acwoss/memory-mcp/actions/workflows/test.yml)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)
 
-## Setup
+Persistent memory for AI coding agents — backed by a local ChromaDB instance, 100% offline after a one-time embedding-model download. No cloud service, no API keys, no data leaving your machine.
 
-```bash
-cd memory-mcp
-pip install fastmcp chromadb pytest pytest-asyncio
+## How it thinks about memory
+
+`memory-mcp` organizes memory into two collections plus one cross-collection lookup:
+
+- **Events** — an append-only, chronological log of findings, decisions, evidence, and questions.
+- **Entities** — named, append-only knowledge pages about something with its own identity (a service, a person, a pattern, a library) that accumulate notes over time.
+- **Backlinks** — cross-references between events and entities.
+
+This README stays high-level on purpose — the full usage guidance ships as Claude Code skills (`skills/memory-mcp`, `skills/memory-events`, `skills/memory-entities`, `skills/memory-backlinks`), so the two don't drift out of sync.
+
+## Installation
+
+Add the marketplace and install the plugin from within Claude Code:
+
+```
+/plugin marketplace add acwoss/memory-mcp
+/plugin install memory-mcp
 ```
 
-## Configuracao
+This registers the MCP server (run locally via `uvx`, no extra setup) and the four skills above.
 
-Por padrao, o banco e salvo em `~/.claude-memory/chroma_db`. Para usar outro caminho, defina a variavel de ambiente `MEMORY_DB_PATH` antes de iniciar o servidor.
+## Configuration
 
-## Aviso: Download Inicial do Modelo
+By default, the database is stored at `~/.claude-memory/chroma_db`. To use a different path, set the `MEMORY_DB_PATH` environment variable before starting Claude Code.
 
-Na primeira vez que `write_event` ou `search_event` sao chamadas, o ChromaDB baixa automaticamente o modelo de embedding all-MiniLM-L6-v2 (~80MB em formato ONNX) da rede, se ainda nao estiver em cache local em `~/.cache/chroma/onnx_models/`. Este e um download unico e necessario. Apos esta primeira execucao, o servidor operara completamente offline, sem fazer nenhuma chamada de rede adicional. O tempo de download depende da velocidade da sua conexao, mas subsequentes chamadas utilizam o modelo em cache localmente.
+The first time `write_event` or `search_event` runs, ChromaDB downloads the `all-MiniLM-L6-v2` embedding model (~80MB, ONNX format) if it isn't already cached at `~/.cache/chroma/onnx_models/`. This is a one-time download; every call after that is fully offline.
 
-## Rodando os testes
+## Development
 
 ```bash
-cd memory-mcp
+uv sync
 pytest -v
 ```
 
-## Registrando no Claude Code
+## Tools
 
-Adicione o servidor ao escopo global (nao por projeto, ja que a memoria e cross-project):
+### Events (chronological log)
 
-```bash
-claude mcp add --scope user memory-mcp -- python /caminho/absoluto/para/memory-mcp/server.py
-```
+| Tool | Signature | Purpose |
+|---|---|---|
+| `write_event` | `(content, workspace, event_type, session_id="", source="", tags=None, refs=None) -> str` | Log a finding, decision, or piece of evidence |
+| `search_event` | `(query, workspace=None, session_id=None, event_type=None, date_from=None, date_to=None, n_results=10) -> list[dict]` | Semantic search over events |
+| `get_timeline` | `(date_from, date_to, workspace=None, session_id=None, event_type=None) -> list[dict]` | Chronological report over a date range |
+| `list_events_by_session` | `(session_id, workspace=None, event_type=None) -> list[dict]` | Every event for a known session |
+| `list_event_types` | `() -> list[dict]` | The current valid `event_type` values |
 
-E vincule a skill de auto-populacao ao diretorio global de skills:
+### Entities (durable knowledge pages)
 
-```bash
-ln -s /caminho/absoluto/para/memory-mcp/skills/memory-analysis ~/.claude/skills/memory-analysis
-```
-
-## Ferramentas expostas
-
-### Eventos (log cronologico)
-
-- `write_event(content, workspace, event_type, session_id="", source="", tags=None, refs=None) -> str`
-- `search_event(query, workspace=None, session_id=None, event_type=None, date_from=None, date_to=None, n_results=10) -> list[dict]`
-- `get_timeline(date_from, date_to, workspace=None, session_id=None, event_type=None) -> list[dict]`
-- `list_events_by_session(session_id, workspace=None, event_type=None) -> list[dict]`
-- `list_event_types() -> list[dict]`
-
-### Entidades (paginas nomeadas, append-only)
-
-- `write_entity(name, content, workspace, entity_type="", source="", tags=None, refs=None) -> str`
-- `get_entity(name, workspace=None) -> list[dict]`
-- `search_entity(query, name=None, entity_type=None, workspace=None, n_results=10) -> list[dict]`
-- `list_entities(workspace=None) -> list[dict]`
+| Tool | Signature | Purpose |
+|---|---|---|
+| `write_entity` | `(name, content, workspace, entity_type="", source="", tags=None, refs=None) -> str` | Add a note to a named entity |
+| `get_entity` | `(name, workspace=None) -> list[dict]` | All notes for a known entity name |
+| `search_entity` | `(query, name=None, entity_type=None, workspace=None, n_results=10) -> list[dict]` | Semantic search over entity notes |
+| `list_entities` | `(workspace=None) -> list[dict]` | Distinct entity names known so far |
 
 ### Cross-collection
 
-- `get_backlinks(id) -> list[dict]`
+| Tool | Signature | Purpose |
+|---|---|---|
+| `get_backlinks` | `(id) -> list[dict]` | Everything that references a given event or entity id |
+
+See the skills in `skills/` for detailed guidance on when and how to use each tool.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
