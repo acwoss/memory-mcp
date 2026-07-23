@@ -21,7 +21,7 @@ This README stays high-level on purpose — the full usage guidance ships as Cla
 Add the marketplace and install the plugin from within Claude Code:
 
 ```
-/plugin marketplace add acwoss/memory-mcp
+/plugin marketplace add acwoss/marketplace
 /plugin install memory-mcp
 ```
 
